@@ -42,7 +42,7 @@ pytest tests
 
 The tests use the checked-in roster export and mock external MLB validation calls, so they do not require network access. Browser tests require the Chromium browser installed by Playwright.
 
-# Deploy local web UI
+# Deploy local web UI for development
 
 Follow the installation instructions above, and then, from within the activated virtual environment:
 
@@ -53,7 +53,7 @@ python app.py
 The server listens on port `8080` by default. Set `PORT` to use another port for local development.
 
 ```bash
-PORT=5050 python app.py
+PORT=1234 python app.py
 ```
 
 Then open <http://127.0.0.1:8080> (or the port you configured) and upload a CBS roster export. Uploaded files are processed in memory and are not persisted.
