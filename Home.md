@@ -1,1 +1,1 @@
-Welcome to the rummy-wars wiki!
+Welcome to the wiki! Please select a page from the menu.
