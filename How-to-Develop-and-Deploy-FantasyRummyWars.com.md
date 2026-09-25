@@ -1,5 +1,8 @@
 If you're so inclined, feel free to suggest and add features to FantasyRummyWars.com!
 
+[![codecov](https://codecov.io/gh/urbanblight/rummy-wars/graph/badge.svg?token=4Dn0f85nDn)](https://codecov.io/gh/urbanblight/rummy-wars)
+[![codecov](https://codecov.io/gh/urbanblight/rummy-wars/graphs/sunburst.svg?token=4Dn0f85nDn)](https://codecov.io/gh/urbanblight/rummy-wars)
+
 # Installation
  ```
  git clone https://github.com/urbanblight/rummy-wars/
