@@ -1,1 +1,1 @@
-Welcome to the wiki! Please select a page from the menu.
+Welcome to the wiki! Please select a page from the Pages menu.
