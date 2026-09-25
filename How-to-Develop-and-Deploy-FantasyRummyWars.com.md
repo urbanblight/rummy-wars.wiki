@@ -103,6 +103,8 @@ Console only outputs `INFO` but the `rummy-wars.log` file contains `DEBUG` level
 
 # Deploy to Production
 
+Build and deploy Docker image to Google Cloud Run
+
 ```
 source deploy.sh
 ```
