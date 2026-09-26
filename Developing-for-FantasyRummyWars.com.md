@@ -4,23 +4,27 @@ If you're so inclined, feel free to suggest and add features to FantasyRummyWars
 [![codecov](https://codecov.io/gh/urbanblight/rummy-wars/graphs/sunburst.svg?token=4Dn0f85nDn)](https://codecov.io/gh/urbanblight/rummy-wars)
 
 # Installation
- ```
+ ```bash
  git clone https://github.com/urbanblight/rummy-wars/
  cd rummy-wars
- bash setup.sh
+ ./scripts/setup.sh
 ```
 
 Auto-generated documentation is available in `docs/_build/html/`.
 
 ## Tests
 
-Run the unit, HTTP integration, and browser suites separately by directory, or run all of them together:
+Run the unit, HTTP integration, and browser suites separately by directory:
 
 ```bash
-pytest tests/unit
-pytest tests/integration
-pytest tests/browser
-pytest tests
+python3 -m pytest tests/unit
+python3 -m pytest tests/integration
+python3 -m pytest tests/browser
+```
+or run all of them together:
+
+```bash
+python3 -m pytest tests
 ```
 
 The tests use the checked-in roster export and mock external MLB validation calls, so they do not require network access. Browser tests require the Chromium browser installed by Playwright.
@@ -54,21 +58,17 @@ MODE=offseason
 ## Secrets
 
 Create a `.env.secrets` file for local development with the following:
-```
+```.env
 SECRET_KEY=replace-with-your-secret
 ```
 
 Ensure `.env` and `.env.secrets` are populated as desired, and then, from within the activated virtual environment:
 
-```bash
-python3 -m app
-```
+`python3 -m src.app`
 
 The server listens on port `8080` by default. Set `PORT` to use another port for local development.
 
-```bash
-PORT=1234 python3 -m app
-```
+`PORT=1234 python3 -m src.app`
 
 Then open <http://127.0.0.1:8080> (or the port you configured) and upload a CBS roster export. Uploaded files are processed in memory and are not persisted.
 
@@ -84,13 +84,12 @@ Create a secret for production deployment on Google Cloud.
 
 Once `.env` is also filled with the desired values, build and deploy the Docker image to Google Cloud Run
 
-```
- bash deploy.sh
-```
+`./scripts/deploy.sh`
+
 
 # Using the local CLI
 
-* Execute `python3 -m main --csv path/to/export.csv`
+* Execute `python3 -m src.main --csv path/to/export.csv`
 
 ## Sample Output
 
