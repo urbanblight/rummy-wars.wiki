@@ -7,7 +7,7 @@ If you're so inclined, feel free to suggest and add features to FantasyRummyWars
  ```
  git clone https://github.com/urbanblight/rummy-wars/
  cd rummy-wars
- ./install.sh
+ ./setup.sh
 ```
 
 The generated HTML files will be available in `docs/_build/html/`.
