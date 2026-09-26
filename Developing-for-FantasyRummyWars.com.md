@@ -10,7 +10,7 @@ If you're so inclined, feel free to suggest and add features to FantasyRummyWars
  bash setup.sh
 ```
 
-The generated HTML files will be available in `docs/_build/html/`.
+Auto-generated documentation is available in `docs/_build/html/`.
 
 ## Tests
 
@@ -29,7 +29,38 @@ The tests use the checked-in roster export and mock external MLB validation call
 
 # Deploy local web UI for development
 
-Follow the installation instructions above, and then, from within the activated virtual environment:
+## Environment variables
+
+The application loads variables from a local `.env` file when one is present. Set these variables to configure roster validation and the web server:
+
+| Variable | Description | Default |
+| --- | --- | --- |
+| `MAX_MINORS` | Maximum number of players allowed in Minors slots. | `0` |
+| `MAX_MINORS_AB` | Maximum career MLB at-bats for a batter in a Minors slot. | `0` |
+| `MAX_MINORS_IP` | Maximum career MLB innings pitched for a pitcher in a Minors slot. | `0` |
+| `MAX_IL` | Maximum number of players allowed in Injured slots. | `0` |
+| `MAX_RESERVES` | Maximum number of players allowed in Reserve slots. | `0` |
+| `MODE` | Controls whether rule violations are reported as violations (`offseason`) or warnings (`inseason`). | `inseason` |
+
+Example `.env` file:
+
+```dotenv
+MAX_MINORS=20
+MAX_MINORS_AB=130
+MAX_MINORS_IP=50
+MAX_IL=8
+MAX_RESERVES=7
+MODE=offseason
+```
+
+## Secrets
+
+Create a `.env.secrets` file for local development with the following:
+```
+SECRET_KEY=replace-with-your-secret
+```
+
+Ensure `.env` and `.env.secrets` are populated as desired, and then, from within the activated virtual environment:
 
 ```bash
 python3 -m app
@@ -42,6 +73,22 @@ PORT=1234 python3 -m app
 ```
 
 Then open <http://127.0.0.1:8080> (or the port you configured) and upload a CBS roster export. Uploaded files are processed in memory and are not persisted.
+
+# Deploy to Production
+
+FantasyRummyWars.com runs in production as a serverless service in Google Cloud. Follow instructions to [install](https://docs.cloud.google.com/sdk/docs/install-sdk) & [authenticate](https://docs.cloud.google.com/sdk/docs/authenticate) with `glcoud`. You'll need to request permissions from the commissioners to have authorization to push to production.
+
+## Build and Deploy
+
+Create a secret for production deployment on Google Cloud.
+
+`gcloud secrets create SECRET_KEY --data-file=- <<< "replace-with-your-secret"`
+
+Once `.env` is also filled with the desired values, build and deploy the Docker image to Google Cloud Run
+
+```
+ bash deploy.sh
+```
 
 # Using the local CLI
 
@@ -84,49 +131,4 @@ Console only outputs `INFO` but the `rummy-wars.log` file contains `DEBUG` level
 2026-09-16 18:01:32 | DEBUG    | utils | Jake Bloss is currently on an MiLB team.
 2026-09-16 18:01:33 | DEBUG    | utils | Kai-Wei Teng is currently on an MiLB team.
 2026-09-16 18:01:33 | INFO     | main | Roster may be compliant with evaluated rules, but check any warnings above.
-```
-
-# Deploy to Production
-
-## Environment variables
-
-The application loads variables from a local `.env` file when one is present. Set these variables to configure roster validation and the web server:
-
-| Variable | Description | Default |
-| --- | --- | --- |
-| `MAX_MINORS` | Maximum number of players allowed in Minors slots. | `0` |
-| `MAX_MINORS_AB` | Maximum career MLB at-bats for a batter in a Minors slot. | `0` |
-| `MAX_MINORS_IP` | Maximum career MLB innings pitched for a pitcher in a Minors slot. | `0` |
-| `MAX_IL` | Maximum number of players allowed in Injured slots. | `0` |
-| `MAX_RESERVES` | Maximum number of players allowed in Reserve slots. | `0` |
-| `MODE` | Controls whether rule violations are reported as violations (`offseason`) or warnings (`inseason`). | `inseason` |
-
-Example `.env` file:
-
-```dotenv
-MAX_MINORS=20
-MAX_MINORS_AB=130
-MAX_MINORS_IP=50
-MAX_IL=8
-MAX_RESERVES=7
-MODE=offseason
-```
-
-## Secrets
-
-Create a `.env.secrets` file for local development with the following:
-```
-SECRET_KEY=replace-with-your-secret
-```
-
-## Build and Deploy
-
-Create a secret for production deployment on Google Cloud.
-
-`gcloud secrets create SECRET_KEY --data-file=- <<< "replace-with-your-secret"`
-
-Once `.env` is also filled with the desired values, build and deploy the Docker image to Google Cloud Run
-
-```
- bash deploy.sh
 ```
