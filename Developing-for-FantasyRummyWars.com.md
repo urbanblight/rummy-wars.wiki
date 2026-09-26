@@ -7,7 +7,7 @@ If you're so inclined, feel free to suggest and add features to FantasyRummyWars
  ```
  git clone https://github.com/urbanblight/rummy-wars/
  cd rummy-wars
- source setup.sh
+ bash setup.sh
 ```
 
 The generated HTML files will be available in `docs/_build/html/`.
@@ -128,5 +128,5 @@ Create a secret for production deployment on Google Cloud.
 Once `.env` is also filled with the desired values, build and deploy the Docker image to Google Cloud Run
 
 ```
-./deploy.sh
+ bash deploy.sh
 ```
