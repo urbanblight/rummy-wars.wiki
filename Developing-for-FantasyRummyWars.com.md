@@ -143,5 +143,5 @@ Create a secret for production deployment on Google Cloud.
 Once `.env` is also filled with the desired values, build and deploy the Docker image to Google Cloud Run
 
 ```
-source deploy.sh
+./deploy.sh
 ```
