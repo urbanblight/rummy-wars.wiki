@@ -14,8 +14,6 @@ Auto-generated documentation is available in `docs/_build/html/`.
 
 ## Tests
 
-Install the development and test dependencies:
-
 Run the unit, HTTP integration, and browser suites separately by directory, or run all of them together:
 
 ```bash
