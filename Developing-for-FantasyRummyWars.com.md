@@ -7,17 +7,7 @@ If you're so inclined, feel free to suggest and add features to FantasyRummyWars
  ```
  git clone https://github.com/urbanblight/rummy-wars/
  cd rummy-wars
- python venv .venv/
- source .venv/bin/activate
- pip install -r requirements.txt
- pip install -r requirements-dev.txt
-```
-
-## Generate API Documentation
-
-```bash
-cd docs
-make html
+ ./install.sh
 ```
 
 The generated HTML files will be available in `docs/_build/html/`.
@@ -25,11 +15,6 @@ The generated HTML files will be available in `docs/_build/html/`.
 ## Tests
 
 Install the development and test dependencies:
-
-```bash
-pip install -r requirements-dev.txt
-python playwright install chromium
-```
 
 Run the unit, HTTP integration, and browser suites separately by directory, or run all of them together:
 
@@ -47,7 +32,7 @@ The tests use the checked-in roster export and mock external MLB validation call
 Follow the installation instructions above, and then, from within the activated virtual environment:
 
 ```bash
-python app.py
+python3.10 -m app
 ```
 
 The server listens on port `8080` by default. Set `PORT` to use another port for local development.
@@ -60,7 +45,7 @@ Then open <http://127.0.0.1:8080> (or the port you configured) and upload a CBS 
 
 # Using the local CLI
 
-* Execute `python main --csv path/to/export.csv`
+* Execute `python3.10 main --csv path/to/export.csv`
 
 ## Sample Output
 
