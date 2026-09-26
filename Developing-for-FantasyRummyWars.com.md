@@ -103,7 +103,37 @@ Console only outputs `INFO` but the `rummy-wars.log` file contains `DEBUG` level
 
 # Deploy to Production
 
-Build and deploy Docker image to Google Cloud Run
+## Environment variables
+
+The application loads variables from a local `.env` file when one is present. Set these variables to configure roster validation and the web server:
+
+| Variable | Description | Default |
+| --- | --- | --- |
+| `MAX_MINORS` | Maximum number of players allowed in Minors slots. | `0` |
+| `MAX_MINORS_AB` | Maximum career MLB at-bats for a batter in a Minors slot. | `0` |
+| `MAX_MINORS_IP` | Maximum career MLB innings pitched for a pitcher in a Minors slot. | `0` |
+| `MAX_IL` | Maximum number of players allowed in Injured slots. | `0` |
+| `MAX_RESERVES` | Maximum number of players allowed in Reserve slots. | `0` |
+| `MODE` | Controls whether rule violations are reported as violations (`offseason`) or warnings (`inseason`). | `inseason` |
+| `SECRET_KEY` | Flask session signing key. Set a strong, private value in deployed environments. | Development fallback: `rummy-wars-key` |
+| `PORT` | Port used when running `app.py` directly or by the container. | `8080` |
+
+Example `.env` file:
+
+```dotenv
+MAX_MINORS=20
+MAX_MINORS_AB=130
+MAX_MINORS_IP=50
+MAX_IL=8
+MAX_RESERVES=7
+MODE=offseason
+SECRET_KEY=replace-with-a-private-random-value
+PORT=8080
+```
+
+## Build and Deploy
+
+Once `.env` is filled with desired values, build and deploy Docker image to Google Cloud Run
 
 ```
 source deploy.sh
