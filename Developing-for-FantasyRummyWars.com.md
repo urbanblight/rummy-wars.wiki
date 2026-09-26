@@ -115,8 +115,6 @@ The application loads variables from a local `.env` file when one is present. Se
 | `MAX_IL` | Maximum number of players allowed in Injured slots. | `0` |
 | `MAX_RESERVES` | Maximum number of players allowed in Reserve slots. | `0` |
 | `MODE` | Controls whether rule violations are reported as violations (`offseason`) or warnings (`inseason`). | `inseason` |
-| `SECRET_KEY` | Flask session signing key. Set a strong, private value in deployed environments. | Development fallback: `rummy-wars-key` |
-| `PORT` | Port used when running `app.py` directly or by the container. | `8080` |
 
 Example `.env` file:
 
@@ -127,13 +125,22 @@ MAX_MINORS_IP=50
 MAX_IL=8
 MAX_RESERVES=7
 MODE=offseason
-SECRET_KEY=replace-with-a-private-random-value
-PORT=8080
+```
+
+## Secrets
+
+Create a `.env.secrets` file for local development with the following:
+```
+SECRET_KEY=replace-with-your-secret
 ```
 
 ## Build and Deploy
 
-Once `.env` is filled with desired values, build and deploy Docker image to Google Cloud Run
+Create a secret for production deployment on Google Cloud.
+
+`gcloud secrets create SECRET_KEY --data-file=- <<< "replace-with-your-secret"`
+
+Once `.env` is also filled with the desired values, build and deploy the Docker image to Google Cloud Run
 
 ```
 source deploy.sh
