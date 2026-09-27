@@ -21,6 +21,9 @@ The site links to the CBS Fantasy Baseball platform and the Rummy Wars Fantasy B
   <img src="https://raw.githubusercontent.com/urbanblight/rummy-wars/main/docs/assets/rw_homepage.png" alt="A screenshot of the FantasyRummyWars.com homepage" width="300">
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/urbanblight/rummy-wars/main/docs/assets/roster_check_results.png" alt="A screenshot of the FantasyRummyWars.com homepage" width="300">
+  <img src="https://raw.githubusercontent.com/urbanblight/rummy-wars/main/docs/assets/loading_screen_inseason.png" alt="A screenshot of the loading screen" width="300">
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/urbanblight/rummy-wars/main/docs/assets/roster_check_results.png" alt="A screenshot of the results page" width="300">
 </p>
 
