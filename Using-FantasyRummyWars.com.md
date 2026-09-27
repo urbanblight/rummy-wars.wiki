@@ -12,15 +12,15 @@ The site links to the CBS Fantasy Baseball platform and the Rummy Wars Fantasy B
 * Go to the Roster page for a team and download the CSV export for that team.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/urbanblight/rummy-wars/main/assets/example_screenshot.png" alt="Example CBS Fantasy Baseball roster page for team Ween, showing export controls." width="300">
+  <img src="https://raw.githubusercontent.com/urbanblight/rummy-wars/main/docs/assets/example_screenshot.png" alt="Example CBS Fantasy Baseball roster page for team Ween, showing export controls." width="300">
 </p>
 
 * Then go to FantasyRummyWars.com and upload the CSV
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/urbanblight/rummy-wars/main/assets/rw_homepage.png" alt="A screenshot of the FantasyRummyWars.com homepage" width="300">
+  <img src="https://raw.githubusercontent.com/urbanblight/rummy-wars/main/docs/assets/rw_homepage.png" alt="A screenshot of the FantasyRummyWars.com homepage" width="300">
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/urbanblight/rummy-wars/main/assets/roster_check_results.png" alt="A screenshot of the FantasyRummyWars.com homepage" width="300">
+  <img src="https://raw.githubusercontent.com/urbanblight/rummy-wars/main/docs/assets/roster_check_results.png" alt="A screenshot of the FantasyRummyWars.com homepage" width="300">
 </p>
 
